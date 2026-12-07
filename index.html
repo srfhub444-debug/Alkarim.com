@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>القرآن الكريم - Advanced Features & Library</title>
+    <title>القرآن الكريم - Premium Mushaf & Tafseer Portal</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -37,133 +37,185 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        .quran-heading { font-family: 'Amiri Quran', serif; }
-        .quran-text { font-family: 'Amiri Quran', serif; line-height: 2.8; }
-        .urdu-text { font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.3; }
-        .btn-gold {
-            background: linear-gradient(135deg, #e0be58 0%, #c9a23b 65%, #9e7b20 100%);
-            color: #050d21;
-            font-weight: bold;
-            box-shadow: 0 4px 14px rgba(201, 162, 59, 0.25);
-            transition: all 0.25s ease;
+        .quran-heading { font-family: 'Amiri Quran', 'Amiri', serif !important; line-height: 1.6 !important; display: inline-block; }
+        .quran-text { font-family: 'Amiri Quran', 'Amiri', serif !important; line-height: 2.8 !important; }
+        .urdu-text { font-family: 'Noto Nastaliq Urdu', serif !important; line-height: 2.3 !important; }
+        .ayah-end-num { font-family: 'Amiri Quran', serif; color: #c9a23b; font-size: 1.25em; margin-right: 8px; margin-left: 8px; display: inline-block; }
+
+        .btn-premium-gold {
+            background: linear-gradient(135deg, #e0be58 0%, #c9a23b 60%, #9e7b20 100%);
+            box-shadow: 0 4px 15px rgba(201, 162, 59, 0.28);
+            transition: all 0.3s ease;
         }
-        .btn-gold:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 18px rgba(224, 190, 88, 0.4);
+        .btn-premium-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(224, 190, 88, 0.45);
         }
-        .btn-navy {
+
+        .btn-premium-navy {
             background: linear-gradient(135deg, #132954 0%, #091633 100%);
-            color: #e0be58;
             border: 1px solid rgba(201, 162, 59, 0.45);
-            box-shadow: 0 4px 14px rgba(5, 13, 33, 0.35);
-            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(5, 13, 33, 0.35);
+            transition: all 0.3s ease;
         }
-        .btn-navy:hover {
-            transform: translateY(-1px);
+        .btn-premium-navy:hover {
+            transform: translateY(-2px);
             border-color: #e0be58;
+            box-shadow: 0 6px 20px rgba(201, 162, 59, 0.25);
         }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-        ::-webkit-scrollbar { width: 6px; }
+
+        .btn-glass-subtle {
+            background: rgba(201, 162, 59, 0.12);
+            border: 1px solid rgba(201, 162, 59, 0.32);
+            transition: all 0.3s ease;
+        }
+        .btn-glass-subtle:hover {
+            background: rgba(201, 162, 59, 0.22);
+            border-color: rgba(224, 190, 88, 0.65);
+            transform: translateY(-1px);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #050d21; }
-        ::-webkit-scrollbar-thumb { background: #c9a23b; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb { background: #c9a23b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #e0be58; }
     </style>
 </head>
-<body class="bg-slate-50 dark:bg-navy-950 text-navy-900 dark:text-slate-100 min-h-screen flex flex-col font-sans pb-20">
+<body class="bg-slate-50 dark:bg-navy-950 text-navy-900 dark:text-slate-100 min-h-screen transition-colors duration-300 flex flex-col font-sans pb-24">
 
-    <!-- Top Header -->
-    <header class="sticky top-0 z-40 bg-white/95 dark:bg-navy-900/95 backdrop-blur-md border-b-2 border-gold-500/40 shadow-lg py-3 px-6 flex justify-between items-center">
-        <h1 id="sectionTitle" class="urdu-text text-lg font-bold text-gold-600 dark:text-gold-400">القرآن الكريم</h1>
-        <a href="index.html" class="px-4 py-2 rounded-xl btn-gold text-xs urdu-text shadow"><i class="fa-solid fa-house ml-1"></i> ہوم پیج</a>
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-navy-900/95 backdrop-blur-md border-b-2 border-gold-500/45 shadow-2xl py-3.5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <button id="themeToggleBtn" class="p-2.5 rounded-2xl btn-glass-subtle text-navy-800 dark:text-gold-400 shadow-sm">
+                    <i class="fa-solid fa-moon dark:hidden text-base"></i>
+                    <i class="fa-solid fa-sun hidden dark:block text-base"></i>
+                </button>
+                <button id="adminBtn" class="px-4 py-2.5 rounded-2xl btn-premium-gold text-navy-950 text-xs font-extrabold flex items-center gap-1.5 urdu-text">
+                    <i class="fa-solid fa-lock text-navy-950"></i> ایڈمن کنورٹر
+                </button>
+            </div>
+
+            <div class="text-center flex flex-col items-center py-0.5">
+                <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-gold-500 text-lg">۝</span>
+                    <i class="fa-solid fa-kaaba text-gold-500 text-lg"></i>
+                    <h1 class="quran-heading text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-gold-600 via-gold-500 to-navy-800 dark:from-gold-300 dark:via-gold-400 dark:to-gold-500 bg-clip-text text-transparent px-2">القرآن الكريم</h1>
+                    <i class="fa-solid fa-mosque text-gold-500 text-lg"></i>
+                    <span class="text-gold-500 text-lg">۝</span>
+                </div>
+                <p class="text-xs text-navy-700 dark:text-gold-300 urdu-text font-semibold tracking-wide">ترجمہ مفتی تقی عثمانی & تفسیر ابن کثیر</p>
+            </div>
+
+            <div class="w-11 h-11 rounded-2xl btn-premium-gold flex items-center justify-center text-navy-950 shadow-lg border border-gold-300/60">
+                <i class="fa-solid fa-book-quran text-xl"></i>
+            </div>
+        </div>
     </header>
 
-    <main class="max-w-5xl w-full mx-auto p-4 sm:p-6 space-y-6 flex-grow">
-
-        <!-- SECTION 1: QURAN READER -->
-        <section id="quranTab" class="tab-content bg-white dark:bg-navy-900/75 rounded-3xl p-6 shadow-2xl border border-gold-500/30">
-            <h2 class="urdu-text text-xl font-bold text-gold-600 dark:text-gold-400 mb-4 border-b border-gold-500/25 pb-2"><i class="fa-solid fa-book-quran ml-2"></i> قرآن پاک (مصحف موڈ)</h2>
-            
-            <div id="formatSelectorBox" class="text-center py-10 space-y-6">
-                <p class="urdu-text text-sm text-navy-800 dark:text-gold-300">براہ کرم قرآن مجید کا صفحاتی فارمیٹ منتخب کریں:</p>
-                <div class="flex justify-center gap-4 flex-wrap">
-                    <button onclick="setQuranFormat(13)" class="px-6 py-3 rounded-2xl btn-gold urdu-text text-sm shadow-xl">۱۳ سطر والا قرآن (13 Line)</button>
-                    <button onclick="setQuranFormat(15)" class="px-6 py-3 rounded-2xl btn-navy urdu-text text-sm shadow-xl">۱۵ سطر والا قرآن (15 Line)</button>
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="bg-white dark:bg-navy-900/80 rounded-3xl p-5 sm:p-6 shadow-xl border border-gold-500/30 mb-6 backdrop-blur-sm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-navy-800 dark:text-gold-300 mb-2 urdu-text">سورۃ منتخب کریں (1 تا 114):</label>
+                    <select id="surahSelect" class="w-full bg-slate-50 dark:bg-navy-950/90 border border-gold-500/40 rounded-2xl px-4 py-3 text-sm text-navy-900 dark:text-gold-300 outline-none urdu-text shadow-inner"></select>
                 </div>
-            </div>
-
-            <div id="quranReaderBox" class="hidden space-y-6">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-100 dark:bg-navy-950/90 p-4 rounded-2xl border border-gold-500/35">
-                    <div>
-                        <label class="block text-xs text-gold-600 dark:text-gold-400 urdu-text mb-1">پارہ:</label>
-                        <select id="jumpPara" onchange="jumpToPara(this.value)" class="w-full bg-white dark:bg-navy-900 text-xs text-navy-900 dark:text-gold-300 rounded-xl p-2 outline-none urdu-text border border-gold-500/35"></select>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-gold-600 dark:text-gold-400 urdu-text mb-1">سورۃ:</label>
-                        <select id="jumpSurah" onchange="jumpToSurah(this.value)" class="w-full bg-white dark:bg-navy-900 text-xs text-navy-900 dark:text-gold-300 rounded-xl p-2 outline-none urdu-text border border-gold-500/35"></select>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-gold-600 dark:text-gold-400 urdu-text mb-1">رکوع:</label>
-                        <select id="jumpRuku" class="w-full bg-white dark:bg-navy-900 text-xs text-navy-900 dark:text-gold-300 rounded-xl p-2 outline-none urdu-text border border-gold-500/35"><option>رکوع 1</option></select>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-gold-600 dark:text-gold-400 urdu-text mb-1">آیت:</label>
-                        <select id="jumpAyah" class="w-full bg-white dark:bg-navy-900 text-xs text-navy-900 dark:text-gold-300 rounded-xl p-2 outline-none urdu-text border border-gold-500/35"><option>آیت 1</option></select>
-                    </div>
-                </div>
-
-                <div class="bg-slate-50 dark:bg-navy-950/95 rounded-2xl p-6 sm:p-8 border-2 border-gold-500/45 text-center shadow-inner relative min-h-[350px] flex flex-col justify-between">
-                    <div class="absolute top-3 left-4 text-xs text-gold-600 dark:text-gold-400 urdu-text" id="formatBadge">فارمیٹ: 15 سطر</div>
-                    <div id="mushafContent" class="quran-text text-2xl sm:text-3xl text-navy-950 dark:text-slate-100 py-6">
-                        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-                    </div>
-                    <div class="flex justify-between items-center pt-4 border-t border-gold-500/25">
-                        <button onclick="prevPage()" class="px-5 py-2 rounded-xl btn-navy text-xs urdu-text"><i class="fa-solid fa-arrow-right ml-1"></i> پچھلا صفحہ</button>
-                        <span id="pageIndicator" class="urdu-text text-xs text-gold-600 dark:text-gold-400">صفحہ 1 از 604</span>
-                        <button onclick="nextPage()" class="px-5 py-2 rounded-xl btn-navy text-xs urdu-text">اگلا صفحہ <i class="fa-solid fa-arrow-left mr-1"></i></button>
+                <div>
+                    <label class="block text-xs font-bold text-navy-800 dark:text-gold-300 mb-2 urdu-text">معلومات:</label>
+                    <div class="w-full bg-slate-100 dark:bg-navy-950/90 border border-gold-500/40 rounded-2xl px-4 py-3 text-sm text-navy-800 dark:text-slate-200 urdu-text font-semibold flex items-center justify-between shadow-inner">
+                        <span>ترجمہ: آسان اردو</span>
+                        <span class="text-xs text-gold-600 dark:text-gold-400 font-bold">تفسیر: ابن کثیر</span>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <!-- SECTION 2: HADITH -->
-        <section id="hadithTab" class="tab-content bg-white dark:bg-navy-900/75 rounded-3xl p-6 shadow-2xl border border-gold-500/30">
-            <div class="flex justify-between items-center mb-4 border-b border-gold-500/25 pb-2">
-                <h2 class="urdu-text text-xl font-bold text-gold-600 dark:text-gold-400"><i class="fa-solid fa-scroll ml-2"></i> چالیس احادیث مبارکہ</h2>
-                <button onclick="openAddHadithModal()" class="px-3 py-1.5 rounded-xl btn-gold text-xs urdu-text"><i class="fa-solid fa-plus ml-1"></i> نئی حدیث جوڑیں</button>
-            </div>
-            <div id="hadithContainer" class="space-y-4">
-                <div class="bg-slate-50 dark:bg-navy-950/75 p-5 rounded-2xl border border-gold-500/25">
-                    <span class="text-xs text-gold-600 dark:text-gold-400 font-bold urdu-text">حديث نمبر ۱</span>
-                    <p class="quran-text text-xl text-right text-navy-950 dark:text-slate-100 my-2">إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ</p>
-                    <p class="urdu-text text-xs text-gold-600 dark:text-gold-300 mb-2"><strong>راوی:</strong> حضرت عمر بن خطاب رضی الله عنه</p>
-                    <p class="urdu-text text-sm text-navy-800 dark:text-slate-200"><strong>ترجمہ:</strong> تمام اعمال کا دارومدار نیتوں پر ہے۔</p>
-                </div>
-            </div>
-        </section>
+        <div class="bg-gradient-to-r from-navy-950 via-navy-800 to-navy-950 text-white rounded-3xl p-6 sm:p-8 mb-8 text-center shadow-2xl relative overflow-hidden border-2 border-gold-500/45">
+            <h2 id="headerTitle" class="quran-heading text-4xl sm:text-5xl font-bold text-gold-400 mb-3">لوڈ ہو رہا ہے...</h2>
+            <p id="headerSubtitle" class="urdu-text text-sm text-gold-300/90">-</p>
+        </div>
 
-        <!-- SECTION 3: RABBANA -->
-        <section id="rabbanaTab" class="tab-content bg-white dark:bg-navy-900/75 rounded-3xl p-6 shadow-2xl border border-gold-500/30">
-            <h2 class="urdu-text text-xl font-bold text-gold-600 dark:text-gold-400 mb-4 border-b border-gold-500/25 pb-2"><i class="fa-solid fa-hands-praying ml-2"></i> چالیس ربنا دعائیں</h2>
-            <div id="rabbanaContainer" class="space-y-4">
-                <div class="bg-slate-50 dark:bg-navy-950/75 p-5 rounded-2xl border border-gold-500/25">
-                    <span class="text-xs text-gold-600 dark:text-gold-400 font-bold urdu-text">ربنا نمبر ۱ (سورۃ البقرہ: آیت ۲۰۱)</span>
-                    <p class="quran-text text-xl text-right text-navy-950 dark:text-slate-100 my-2">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p>
-                    <p class="urdu-text text-sm text-navy-800 dark:text-slate-200"><strong>ترجمہ:</strong> اے ہمارے رب! ہمیں دنیا میں بھی بھلاہی عطا فرما اور آخرت میں بھی بھلائی عطا فرما اور ہمیں آگ کے عذاب سے بچا۔</p>
-                </div>
-            </div>
-        </section>
+        <div id="loader" class="text-center py-16">
+            <i class="fa-solid fa-spinner fa-spin text-4xl text-gold-500 mb-3"></i>
+            <p class="urdu-text text-navy-700 dark:text-gold-300 text-sm">قرآن پاک کا ڈیٹا لوڈ ہو رہا ہے...</p>
+        </div>
 
-        <!-- SECTION 4: ABOUT -->
-        <section id="aboutTab" class="tab-content bg-white dark:bg-navy-900/75 rounded-3xl p-6 shadow-2xl border border-gold-500/30 text-center space-y-4">
-            <h2 class="urdu-text text-xl font-bold text-gold-600 dark:text-gold-400 border-b border-gold-500/25 pb-2"><i class="fa-solid fa-circle-info ml-2"></i> ہمارے بارے میں</h2>
-            <p class="urdu-text text-sm text-navy-800 dark:text-slate-200 leading-relaxed">
-                یہ پلیٹ فارم مسلمانوں کے لیے قرآن پاک کی تلاوت، مستند تراجم، تفاسیر ابن کثیر، چالیس احادیث اور دعاؤں کا ایک بہترین اور جدید ڈیجیٹل مجموعہ ہے۔
-            </p>
-        </section>
-
+        <div id="ayahContainer" class="space-y-6"></div>
     </main>
 
-    <!-- Sticky Footer -->
+    <!-- Tafseer Modal -->
+    <div id="tafseerModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-navy-900 rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-gold-500/50 overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-gold-500/30 flex justify-between items-center bg-slate-100 dark:bg-navy-950">
+                <h3 id="modalTitle" class="font-bold text-navy-900 dark:text-gold-400 text-lg urdu-text">تفسیر ابن کثیر</h3>
+                <button id="closeTafseerBtn" class="w-9 h-9 rounded-full bg-slate-200 dark:bg-navy-800 text-navy-900 dark:text-gold-300 flex items-center justify-center hover:bg-gold-500 hover:text-navy-950 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-right">
+                <div id="modalAyahArabic" class="quran-text text-2xl text-navy-900 dark:text-gold-300 p-5 bg-slate-50 dark:bg-navy-950/70 rounded-2xl text-center border border-gold-500/25 shadow-inner"></div>
+                <div id="modalTafseerContent" class="urdu-text text-slate-700 dark:text-slate-100 text-base leading-loose"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Authentication Modal -->
+    <div id="adminAuthModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-navy-900 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gold-500/50 text-center">
+            <h3 class="font-bold text-lg text-navy-900 dark:text-gold-400 mb-4 urdu-text">ایڈمن پاس ورڈ درج کریں</h3>
+            <input type="password" id="adminPasswordInput" placeholder="Password..." class="w-full bg-slate-100 dark:bg-navy-950 border border-gold-500/40 rounded-2xl px-4 py-3 mb-5 text-center text-sm outline-none shadow-inner">
+            <div class="flex justify-center gap-3">
+                <button id="adminLoginSubmit" class="px-6 py-2.5 btn-premium-gold text-navy-950 rounded-2xl text-xs font-extrabold urdu-text">داخل ہوں</button>
+                <button id="adminLoginClose" class="px-6 py-2.5 bg-slate-200 dark:bg-navy-800 text-slate-800 dark:text-white rounded-2xl text-xs font-bold urdu-text">بند کریں</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-navy-900 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-gold-500 overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-gold-500/30 flex justify-between items-center bg-slate-100 dark:bg-navy-950">
+                <h3 class="font-bold text-navy-900 dark:text-gold-400 text-lg urdu-text">ایڈمن کنورٹر & کلاؤڈ مینیجر</h3>
+                <button id="adminPanelClose" class="w-9 h-9 rounded-full bg-slate-200 dark:bg-navy-800 text-navy-900 dark:text-gold-300 flex items-center justify-center hover:bg-gold-500 hover:text-navy-950 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-right urdu-text">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1.5">سورۃ منتخب کریں:</label>
+                        <select id="adminSurahSelect" class="w-full bg-slate-100 dark:bg-navy-950 border border-gold-500/40 rounded-2xl px-4 py-2.5 text-sm outline-none"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1.5">آیت نمبر:</label>
+                        <input type="number" id="adminAyahNum" min="1" max="286" value="1" class="w-full bg-slate-100 dark:bg-navy-950 border border-gold-500/40 rounded-2xl px-4 py-2.5 text-sm outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1.5">آیت کا اردو ترجمہ (Single Ayah):</label>
+                    <textarea id="adminTranslationText" rows="2" class="w-full bg-slate-100 dark:bg-navy-950 border border-gold-500/40 rounded-2xl p-3 text-sm outline-none shadow-inner" placeholder="Yahan tarjuma likhein..."></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1.5">تفسیر ابن کثیر متن (Single Ayah):</label>
+                    <textarea id="adminTafseerText" rows="3" class="w-full bg-slate-100 dark:bg-navy-950 border border-gold-500/40 rounded-2xl p-3 text-sm outline-none shadow-inner" placeholder="Yahan tafseer likhein..."></textarea>
+                </div>
+                <button id="adminPublishBtn" class="w-full py-3 btn-premium-gold text-navy-950 rounded-2xl font-extrabold shadow-lg text-xs">محفوظ کریں (Single Ayah Save)</button>
+
+                <!-- Bulk JSON Upload Box -->
+                <div class="mt-6 pt-4 border-t border-gold-500/30">
+                    <label class="block text-xs font-bold mb-1.5 text-gold-500 dark:text-gold-400">پوری سورۃ کا ڈیٹا ایک ساتھ اپلوڈ کریں (Bulk JSON Import):</label>
+                    <textarea id="adminBulkJsonInput" rows="6" class="w-full bg-slate-100 dark:bg-navy-950 border border-gold-500/40 rounded-2xl p-3 text-xs outline-none dir-ltr font-mono" placeholder='{
+  "1": { "translation": "شروع اللہ کے نام سے...", "tafseer": "تفسیر..." },
+  "2": { "translation": "سب تعریفیں اللہ کے لیے...", "tafseer": "تفسیر..." }
+}'></textarea>
+                    <button id="adminBulkSaveBtn" class="w-full mt-2 py-3 btn-premium-navy text-gold-300 rounded-2xl font-bold text-xs shadow-lg">پوری سورۃ کا ڈیٹا یکمشت محفوظ کریں (Bulk Save Entire Surah)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Direct Sticky Footer -->
     <style>
         #customStickyFooter {
             position: fixed !important; bottom: 0 !important; left: 0 !important; right: 0 !important;
@@ -179,85 +231,290 @@
     <div id="customStickyFooter">
         <nav>
             <div class="footer-nav-container">
-                <a href="Features.html#quran" onclick="switchTab('quran')" class="footer-nav-item"><i class="fa-solid fa-book-quran"></i><span>القرآن</span></a>
-                <a href="Features.html#hadith" onclick="switchTab('hadith')" class="footer-nav-item"><i class="fa-solid fa-scroll"></i><span>چالیس حدیث</span></a>
-                <a href="Features.html#rabbana" onclick="switchTab('rabbana')" class="footer-nav-item"><i class="fa-solid fa-hands-praying"></i><span>چالیس ربنا</span></a>
-                <a href="Features.html#about" onclick="switchTab('about')" class="footer-nav-item"><i class="fa-solid fa-circle-info"></i><span>تعارف</span></a>
+                <a href="index.html" class="footer-nav-item"><i class="fa-solid fa-house"></i><span>ہوم</span></a>
+                <a href="Features.html#quran" class="footer-nav-item"><i class="fa-solid fa-book-quran"></i><span>القرآن</span></a>
+                <a href="Features.html#hadith" class="footer-nav-item"><i class="fa-solid fa-scroll"></i><span>چالیس حدیث</span></a>
+                <a href="Features.html#rabbana" class="footer-nav-item"><i class="fa-solid fa-hands-praying"></i><span>چالیس ربنا</span></a>
+                <a href="Features.html#about" class="footer-nav-item"><i class="fa-solid fa-circle-info"></i><span>تعارف</span></a>
             </div>
         </nav>
     </div>
 
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-16 left-1/2 -translate-x-1/2 bg-navy-900 text-gold-400 px-6 py-3 rounded-2xl text-sm font-semibold shadow-2xl transition-all duration-300 opacity-0 pointer-events-none z-50 border border-gold-500/60 urdu-text backdrop-blur-md">
+        <span id="toastMsg">کامیابی سے محفوظ ہو گیا۔</span>
+    </div>
+    <!-- Script Logic -->
     <script>
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            if(tabName === 'quran') {
-                document.getElementById('quranTab').classList.add('active');
-                document.getElementById('sectionTitle').innerText = 'القرآن الكريم (مصحف موڈ)';
-            } else if(tabName === 'hadith') {
-                document.getElementById('hadithTab').classList.add('active');
-                document.getElementById('sectionTitle').innerText = 'چالیس احادیث مبارکہ';
-            } else if(tabName === 'rabbana') {
-                document.getElementById('rabbanaTab').classList.add('active');
-                document.getElementById('sectionTitle').innerText = 'چالیس ربنا دعائیں';
-            } else if(tabName === 'about') {
-                document.getElementById('aboutTab').classList.add('active');
-                document.getElementById('sectionTitle').innerText = 'تعارف (About Us)';
+        let allSurahsMeta = [];
+        let currentAudio = null;
+
+        function toArabicNumber(num) {
+            const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return num.toString().split('').map(d => arabicDigits[d] || d).join('');
+        }
+
+        async function initApp() {
+            try {
+                const res = await fetch('https://api.alquran.cloud/v1/surah');
+                const data = await res.json();
+                allSurahsMeta = data.data;
+
+                const select = document.getElementById('surahSelect');
+                const adminSelect = document.getElementById('adminSurahSelect');
+                select.innerHTML = '';
+                adminSelect.innerHTML = '';
+
+                allSurahsMeta.forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s.number;
+                    opt.textContent = `${s.number}. ${s.englishName} (${s.name})`;
+                    select.appendChild(opt);
+
+                    const optAdmin = opt.cloneNode(true);
+                    adminSelect.appendChild(optAdmin);
+                });
+
+                loadSurah(1);
+            } catch (err) {
+                document.getElementById('loader').innerHTML = '<p class="text-red-500 urdu-text">ڈیٹا لوڈ کرنے میں مسئلہ ہوا۔</p>';
             }
         }
 
-        window.onload = function() {
-            const hash = window.location.hash.replace('#', '');
-            if(hash && ['quran', 'hadith', 'rabbana', 'about'].includes(hash)) {
-                switchTab(hash);
+        async function loadSurah(surahNum) {
+            const loader = document.getElementById('loader');
+            const container = document.getElementById('ayahContainer');
+            loader.classList.remove('hidden');
+            container.innerHTML = '';
+
+            try {
+                const [resAr, resUr, resAudio] = await Promise.all([
+                    fetch(`https://api.alquran.cloud/v1/surah/${surahNum}`),
+                    fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/ur.jalandhry`),
+                    fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/ar.alafasy`)
+                ]);
+
+                const dataAr = await resAr.json();
+                const dataUr = await resUr.json();
+                const dataAudio = await resAudio.json();
+
+                loader.classList.add('hidden');
+                const meta = allSurahsMeta[surahNum - 1] || { name: 'سورۃ', englishName: '', numberOfAyahs: 0 };
+                document.getElementById('headerTitle').innerText = meta.name;
+                document.getElementById('headerSubtitle').innerText = `${meta.englishName} • آیات: ${meta.numberOfAyahs}`;
+
+                let customData = JSON.parse(localStorage.getItem(`surah_${surahNum}_data`) || '{}');
+
+                dataAr.data.ayahs.forEach((ayah, index) => {
+                    const ayahNum = ayah.numberInSurah;
+                    let urduText = dataUr.data && dataUr.data.ayahs[index] ? dataUr.data.ayahs[index].text : "ترجمہ دستیاب نہیں ہے۔";
+                    
+                    if (customData[ayahNum] && customData[ayahNum].translation) {
+                        urduText = customData[ayahNum].translation;
+                    }
+
+                    const audioUrl = dataAudio.data && dataAudio.data.ayahs[index] ? dataAudio.data.ayahs[index].audio : '';
+                    const arabicNumStr = toArabicNumber(ayahNum);
+
+                    const card = document.createElement('div');
+                    card.className = "bg-white dark:bg-navy-900/75 rounded-3xl p-6 sm:p-8 shadow-xl border border-gold-500/25 hover:border-gold-500/50 hover:shadow-2xl transition duration-300 backdrop-blur-sm";
+
+                    const topRow = document.createElement('div');
+                    topRow.className = "flex justify-between items-center mb-5";
+                    
+                    const badge = document.createElement('span');
+                    badge.className = "px-4 py-1.5 rounded-2xl bg-gold-500/15 text-gold-600 dark:text-gold-400 font-bold text-xs border border-gold-500/45 urdu-text shadow-sm";
+                    badge.innerText = `آیت نمبر ${ayahNum}`;
+                    topRow.appendChild(badge);
+
+                    if (audioUrl) {
+                        const audioBtn = document.createElement('button');
+                        audioBtn.className = "px-4 py-2 rounded-2xl btn-glass-subtle text-navy-800 dark:text-gold-400 text-xs font-bold transition flex items-center gap-2 urdu-text shadow-sm";
+                        audioBtn.innerHTML = `<i class="fa-solid fa-circle-play text-base text-gold-500"></i> تلاوت سنیں`;
+                        audioBtn.onclick = () => {
+                            if (currentAudio) currentAudio.pause();
+                            currentAudio = new Audio(audioUrl);
+                            currentAudio.play();
+                            showToast("تلاوت شروع ہو رہی ہے...");
+                        };
+                        topRow.appendChild(audioBtn);
+                    }
+                    card.appendChild(topRow);
+
+                    const arabicBox = document.createElement('div');
+                    arabicBox.className = "p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-navy-950/60 border border-gold-500/20 mb-5 shadow-inner";
+                    arabicBox.innerHTML = `
+                        <p class="quran-text text-2xl sm:text-3xl text-right text-navy-950 dark:text-slate-100">
+                            ${ayah.text} <span class="ayah-end-num">۝${arabicNumStr}</span>
+                        </p>
+                    `;
+                    card.appendChild(arabicBox);
+
+                    const translationBox = document.createElement('div');
+                    translationBox.className = "pt-1 px-1 mb-6";
+                    translationBox.innerHTML = `
+                        <p class="urdu-text text-base sm:text-lg text-right text-navy-800 dark:text-slate-200">
+                            <strong class="text-gold-600 dark:text-gold-400 text-sm ml-2">[اردو ترجمہ]:</strong>${urduText}
+                        </p>
+                    `;
+                    card.appendChild(translationBox);
+
+                    const actionRow = document.createElement('div');
+                    actionRow.className = "pt-4 border-t border-gold-500/20 flex flex-wrap gap-2.5 justify-end";
+
+                    // Tafseer Button Logic
+                    const tafseerBtn = document.createElement('button');
+                    tafseerBtn.className = "px-4 py-2.5 text-xs font-extrabold rounded-2xl btn-premium-gold text-navy-950 transition flex items-center gap-2 urdu-text";
+                    tafseerBtn.innerHTML = `<i class="fa-solid fa-book-open"></i> تفسیر ابن کثیر`;
+                    tafseerBtn.onclick = () => {
+                        let customTafseer = customData[ayahNum] && customData[ayahNum].tafseer ? customData[ayahNum].tafseer : `اس آیت مبارکہ کی تفسیر فی الحال ایڈمن کنورٹر سے درج نہیں کی گئی۔`;
+                        
+                        document.getElementById('modalTitle').innerText = `تفسیر ابن کثیر - ${meta.name} (آیت ${ayahNum})`;
+                        document.getElementById('modalAyahArabic').innerText = `${ayah.text} ۝${arabicNumStr}`;
+                        document.getElementById('modalTafseerContent').innerHTML = `
+                            <div class="mb-3"><strong>اردو ترجمہ:</strong> ${urduText}</div>
+                            <hr class="my-3 border-gold-500/30">
+                            <div><strong>تفسیر ابن کثیر:</strong><br>${customTafseer}</div>
+                        `;
+                        document.getElementById('tafseerModal').classList.remove('hidden');
+                    };
+                    actionRow.appendChild(tafseerBtn);
+
+                    const copyBtn = document.createElement('button');
+                    copyBtn.className = "px-4 py-2.5 text-xs font-semibold rounded-2xl btn-glass-subtle text-navy-800 dark:text-gold-300 transition flex items-center gap-1.5 urdu-text";
+                    copyBtn.innerHTML = `<i class="fa-regular fa-copy"></i> کاپی`;
+                    copyBtn.onclick = () => {
+                        navigator.clipboard.writeText(`${ayah.text} ۝${arabicNumStr}\n\nاردو ترجمہ: ${urduText}`);
+                        showToast("آیت اور ترجمہ کاپی ہو گیا!");
+                    };
+                    actionRow.appendChild(copyBtn);
+
+                    const saveBtn = document.createElement('button');
+                    saveBtn.className = "px-4 py-2.5 text-xs font-semibold rounded-2xl btn-glass-subtle text-navy-800 dark:text-gold-300 transition flex items-center gap-1.5 urdu-text";
+                    saveBtn.innerHTML = `<i class="fa-regular fa-bookmark"></i> محفوظ کریں`;
+                    saveBtn.onclick = () => {
+                        let savedList = JSON.parse(localStorage.getItem('savedAyahs') || '[]');
+                        savedList.push({ surah: meta.name, ayah: ayahNum, arabic: ayah.text, urdu: urduText });
+                        localStorage.setItem('savedAyahs', JSON.stringify(savedList));
+                        showToast("آیت کامیابی سے محفوظ (Bookmark) ہو گئی!");
+                    };
+                    actionRow.appendChild(saveBtn);
+
+                    const shareBtn = document.createElement('button');
+                    shareBtn.className = "px-4 py-2.5 text-xs font-semibold rounded-2xl btn-glass-subtle text-navy-800 dark:text-gold-300 transition flex items-center gap-1.5 urdu-text";
+                    shareBtn.innerHTML = `<i class="fa-solid fa-share-nodes"></i> شیئر`;
+                    shareBtn.onclick = () => {
+                        const shareText = `${ayah.text} ۝${arabicNumStr}\n\nاردو ترجمہ: ${urduText}\n\n(القرآن الكريم)`;
+                        if (navigator.share) {
+                            navigator.share({ title: 'القرآن الكريم', text: shareText }).catch(() => {});
+                        } else {
+                            navigator.clipboard.writeText(shareText);
+                            showToast("لنک کلپ بورڈ پر کاپی ہو گیا!");
+                        }
+                    };
+                    actionRow.appendChild(shareBtn);
+
+                    card.appendChild(actionRow);
+                    container.appendChild(card);
+                });
+
+            } catch (err) {
+                loader.innerHTML = '<p class="text-red-500 urdu-text">سورۃ لوڈ نہیں ہو سکی۔</p>';
+            }
+        }
+
+        document.getElementById('surahSelect').addEventListener('change', (e) => loadSurah(e.target.value));
+        document.getElementById('themeToggleBtn').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+        
+        document.getElementById('adminBtn').addEventListener('click', () => {
+            document.getElementById('adminAuthModal').classList.remove('hidden');
+        });
+        document.getElementById('adminLoginClose').addEventListener('click', () => {
+            document.getElementById('adminAuthModal').classList.add('hidden');
+        });
+        document.getElementById('closeTafseerBtn').addEventListener('click', () => {
+            document.getElementById('tafseerModal').classList.add('hidden');
+        });
+        document.getElementById('adminPanelClose').addEventListener('click', () => {
+            document.getElementById('adminPanelModal').classList.add('hidden');
+        });
+
+        document.getElementById('adminLoginSubmit').addEventListener('click', () => {
+            const pass = document.getElementById('adminPasswordInput').value;
+            if (pass === "quran123") {
+                document.getElementById('adminAuthModal').classList.add('hidden');
+                document.getElementById('adminPanelModal').classList.remove('hidden');
+                document.getElementById('adminPasswordInput').value = '';
             } else {
-                switchTab('quran');
+                alert("غلط پاس ورڈ!");
             }
-        }
+        });
 
-        let currentFormat = 15;
-        let currentPage = 1;
+        // Single Ayah Publish Listener
+        document.getElementById('adminPublishBtn').addEventListener('click', () => {
+            const sNum = document.getElementById('adminSurahSelect').value;
+            const aNum = document.getElementById('adminAyahNum').value;
+            const trans = document.getElementById('adminTranslationText').value.trim();
+            const tafs = document.getElementById('adminTafseerText').value.trim();
 
-        function setQuranFormat(lines) {
-            currentFormat = lines;
-            document.getElementById('formatSelectorBox').classList.add('hidden');
-            document.getElementById('quranReaderBox').classList.remove('hidden');
-            document.getElementById('formatBadge').innerText = `فارمیٹ: ${lines} سطر`;
-            loadDropdowns();
-        }
+            let storageKey = `surah_${sNum}_data`;
+            let surahData = JSON.parse(localStorage.getItem(storageKey) || '{}');
 
-        function loadDropdowns() {
-            const paraSelect = document.getElementById('jumpPara');
-            paraSelect.innerHTML = '';
-            for(let i=1; i<=30; i++) {
-                paraSelect.innerHTML += `<option value="${i}">پارہ ${i}</option>`;
+            if (!surahData[aNum]) surahData[aNum] = {};
+            if (trans) surahData[aNum].translation = trans;
+            if (tafs) surahData[aNum].tafseer = tafs;
+
+            localStorage.setItem(storageKey, JSON.stringify(surahData));
+
+            showToast("آیت کا ڈیٹا کامیابی سے محفوظ ہو گیا!");
+            document.getElementById('adminPanelModal').classList.add('hidden');
+            
+            if (document.getElementById('surahSelect').value === sNum) {
+                loadSurah(sNum);
             }
-            const surahSelect = document.getElementById('jumpSurah');
-            surahSelect.innerHTML = `<option>سورۃ الفاتحہ</option><option>سورۃ البقرہ</option><option>سورۃ آل عمران</option>`;
-        }
+        });
 
-        function nextPage() { if(currentPage < 604) { currentPage++; updatePage(); } }
-        function prevPage() { if(currentPage > 1) { currentPage--; updatePage(); } }
-        function updatePage() { document.getElementById('pageIndicator').innerText = `صفحہ ${currentPage} از 604`; }
-        function jumpToPara(val) { alert(`پارہ ${val} par ja rahe hain...`); }
-        function jumpToSurah(val) { alert(`${val} par ja rahe hain...`); }
+        // Bulk JSON Save Listener
+        document.getElementById('adminBulkSaveBtn').addEventListener('click', () => {
+            const sNum = document.getElementById('adminSurahSelect').value;
+            const rawJson = document.getElementById('adminBulkJsonInput').value.trim();
 
-        function openAddHadithModal() {
-            const hText = prompt("نئی حدیث کا عربی متن درج کریں:");
-            const hRawi = prompt("راوی کا نام درج کریں:");
-            const hTrans = prompt("اردو ترجمہ درج کریں:");
-            if(hText && hTrans) {
-                const container = document.getElementById('hadithContainer');
-                container.innerHTML += `
-                <div class="bg-slate-50 dark:bg-navy-950/75 p-5 rounded-2xl border border-gold-500/25">
-                    <span class="text-xs text-gold-600 dark:text-gold-400 font-bold urdu-text">حديث جدید</span>
-                    <p class="quran-text text-xl text-right text-navy-950 dark:text-slate-100 my-2">${hText}</p>
-                    <p class="urdu-text text-xs text-gold-600 dark:text-gold-300 mb-2"><strong>راوی:</strong> ${hRawi}</p>
-                    <p class="urdu-text text-sm text-navy-800 dark:text-slate-200"><strong>ترجمہ:</strong> ${hTrans}</p>
-                </div>`;
-                alert("حدیث کامیابی سے شامل کر دی گئی!");
+            if (!rawJson) {
+                alert("Pehle JSON data enter karein!");
+                return;
             }
+
+            try {
+                const parsedData = JSON.parse(rawJson);
+                let storageKey = `surah_${sNum}_data`;
+                
+                let existingData = JSON.parse(localStorage.getItem(storageKey) || '{}');
+                let mergedData = { ...existingData, ...parsedData };
+
+                localStorage.setItem(storageKey, JSON.stringify(mergedData));
+
+                showToast(`سورۃ #${sNum} کا مکمل ڈیٹا کامیابی سے محفوظ ہو گیا!`);
+                document.getElementById('adminPanelModal').classList.add('hidden');
+                document.getElementById('adminBulkJsonInput').value = '';
+
+                if (document.getElementById('surahSelect').value === sNum) {
+                    loadSurah(sNum);
+                }
+            } catch (err) {
+                alert("JSON Format mein galti hai! Kripya format check karein.");
+            }
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 3000);
         }
+
+        window.onload = initApp;
     </script>
 </body>
-                    </html>
-                            
+            </html>
+    
+    
