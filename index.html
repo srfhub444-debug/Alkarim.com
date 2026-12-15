@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>القرآن الكريم - Premium Mushaf & Tafseer Portal</title>
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -146,15 +146,15 @@
 
     <!-- Tafseer Modal -->
     <div id="tafseerModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-navy-900 rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-gold-500/50 overflow-hidden">
-            <div class="p-4 sm:p-5 border-b border-gold-500/30 flex justify-between items-center bg-slate-100 dark:bg-navy-950">
+        <div class="bg-white dark:bg-navy-950 rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border-2 border-gold-500/60 overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-gold-500/35 flex justify-between items-center bg-slate-100 dark:bg-navy-900">
                 <h3 id="modalTitle" class="font-bold text-navy-900 dark:text-gold-400 text-lg urdu-text">تفسیر ابن کثیر</h3>
-                <button id="closeTafseerBtn" class="w-9 h-9 rounded-full bg-slate-200 dark:bg-navy-800 text-navy-900 dark:text-gold-300 flex items-center justify-center hover:bg-gold-500 hover:text-navy-950 transition">
+                <button id="closeTafseerBtn" class="w-9 h-9 rounded-full bg-slate-200 dark:bg-navy-800 text-navy-900 dark:text-gold-300 flex items-center justify-center hover:bg-gold-500 hover:text-navy-950 transition border border-gold-500/30">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
-            <div class="p-6 overflow-y-auto space-y-4 text-right">
-                <div id="modalAyahArabic" class="quran-text text-2xl text-navy-900 dark:text-gold-300 p-5 bg-slate-50 dark:bg-navy-950/70 rounded-2xl text-center border border-gold-500/25 shadow-inner"></div>
+            <div class="p-6 overflow-y-auto space-y-4 text-right bg-white dark:bg-navy-950">
+                <div id="modalAyahArabic" class="quran-text text-2xl text-navy-900 dark:text-gold-300 p-5 bg-slate-50 dark:bg-navy-900/80 rounded-2xl text-center border border-gold-500/30 shadow-inner"></div>
                 <div id="modalTafseerContent" class="urdu-text text-slate-700 dark:text-slate-100 text-base leading-loose"></div>
             </div>
         </div>
@@ -162,50 +162,50 @@
 
     <!-- Admin Authentication Modal -->
     <div id="adminAuthModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-navy-900 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gold-500/50 text-center">
+        <div class="bg-white dark:bg-navy-950 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-gold-500/60 text-center">
             <h3 class="font-bold text-lg text-navy-900 dark:text-gold-400 mb-4 urdu-text">ایڈمن پاس ورڈ درج کریں</h3>
-            <input type="password" id="adminPasswordInput" placeholder="Password..." class="w-full bg-slate-100 dark:bg-navy-950 border border-gold-500/40 rounded-2xl px-4 py-3 mb-5 text-center text-sm outline-none shadow-inner">
+            <input type="password" id="adminPasswordInput" placeholder="Password..." class="w-full bg-slate-100 dark:bg-navy-900 text-navy-900 dark:text-white border border-gold-500/40 rounded-2xl px-4 py-3 mb-5 text-center text-sm outline-none shadow-inner">
             <div class="flex justify-center gap-3">
                 <button id="adminLoginSubmit" class="px-6 py-2.5 btn-premium-gold text-navy-950 rounded-2xl text-xs font-extrabold urdu-text">داخل ہوں</button>
-                <button id="adminLoginClose" class="px-6 py-2.5 bg-slate-200 dark:bg-navy-800 text-slate-800 dark:text-white rounded-2xl text-xs font-bold urdu-text">بند کریں</button>
+                <button id="adminLoginClose" class="px-6 py-2.5 bg-slate-200 dark:bg-navy-800 text-slate-800 dark:text-gold-300 rounded-2xl text-xs font-bold urdu-text border border-gold-500/25">بند کریں</button>
             </div>
         </div>
     </div>
 
     <!-- Admin Panel Modal -->
     <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-navy-900 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-gold-500 overflow-hidden">
-            <div class="p-4 sm:p-5 border-b border-gold-500/30 flex justify-between items-center bg-slate-100 dark:bg-navy-950">
+        <div class="bg-white dark:bg-navy-950 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-gold-500 overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-gold-500/35 flex justify-between items-center bg-slate-100 dark:bg-navy-900">
                 <h3 class="font-bold text-navy-900 dark:text-gold-400 text-lg urdu-text">ایڈمن کنورٹر & کلاؤڈ مینیجر</h3>
-                <button id="adminPanelClose" class="w-9 h-9 rounded-full bg-slate-200 dark:bg-navy-800 text-navy-900 dark:text-gold-300 flex items-center justify-center hover:bg-gold-500 hover:text-navy-950 transition">
+                <button id="adminPanelClose" class="w-9 h-9 rounded-full bg-slate-200 dark:bg-navy-800 text-navy-900 dark:text-gold-300 flex items-center justify-center hover:bg-gold-500 hover:text-navy-950 transition border border-gold-500/30">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
-            <div class="p-6 overflow-y-auto space-y-4 text-right urdu-text">
+            <div class="p-6 overflow-y-auto space-y-4 text-right urdu-text bg-white dark:bg-navy-950">
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold mb-1.5">سورۃ منتخب کریں:</label>
-                        <select id="adminSurahSelect" class="w-full bg-slate-100 dark:bg-navy-950 border border-gold-500/40 rounded-2xl px-4 py-2.5 text-sm outline-none"></select>
+                        <label class="block text-xs font-bold mb-1.5 text-navy-800 dark:text-gold-300">سورۃ منتخب کریں:</label>
+                        <select id="adminSurahSelect" class="w-full bg-slate-100 dark:bg-navy-900 text-navy-900 dark:text-gold-300 border border-gold-500/40 rounded-2xl px-4 py-2.5 text-sm outline-none"></select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold mb-1.5">آیت نمبر:</label>
-                        <input type="number" id="adminAyahNum" min="1" max="286" value="1" class="w-full bg-slate-100 dark:bg-navy-950 border border-gold-500/40 rounded-2xl px-4 py-2.5 text-sm outline-none">
+                        <label class="block text-xs font-bold mb-1.5 text-navy-800 dark:text-gold-300">آیت نمبر:</label>
+                        <input type="number" id="adminAyahNum" min="1" max="286" value="1" class="w-full bg-slate-100 dark:bg-navy-900 text-navy-900 dark:text-white border border-gold-500/40 rounded-2xl px-4 py-2.5 text-sm outline-none">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold mb-1.5">آیت کا اردو ترجمہ (Single Ayah):</label>
-                    <textarea id="adminTranslationText" rows="2" class="w-full bg-slate-100 dark:bg-navy-950 border border-gold-500/40 rounded-2xl p-3 text-sm outline-none shadow-inner" placeholder="Yahan tarjuma likhein..."></textarea>
+                    <label class="block text-xs font-bold mb-1.5 text-navy-800 dark:text-gold-300">آیت کا اردو ترجمہ (Single Ayah):</label>
+                    <textarea id="adminTranslationText" rows="2" class="w-full bg-slate-100 dark:bg-navy-900 text-navy-900 dark:text-white border border-gold-500/40 rounded-2xl p-3 text-sm outline-none shadow-inner" placeholder="Yahan tarjuma likhein..."></textarea>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold mb-1.5">تفسیر ابن کثیر متن (Single Ayah):</label>
-                    <textarea id="adminTafseerText" rows="3" class="w-full bg-slate-100 dark:bg-navy-950 border border-gold-500/40 rounded-2xl p-3 text-sm outline-none shadow-inner" placeholder="Yahan tafseer likhein..."></textarea>
+                    <label class="block text-xs font-bold mb-1.5 text-navy-800 dark:text-gold-300">تفسیر ابن کثیر متن (Single Ayah):</label>
+                    <textarea id="adminTafseerText" rows="3" class="w-full bg-slate-100 dark:bg-navy-900 text-navy-900 dark:text-white border border-gold-500/40 rounded-2xl p-3 text-sm outline-none shadow-inner" placeholder="Yahan tafseer likhein..."></textarea>
                 </div>
                 <button id="adminPublishBtn" class="w-full py-3 btn-premium-gold text-navy-950 rounded-2xl font-extrabold shadow-lg text-xs">محفوظ کریں (Single Ayah Save)</button>
 
                 <!-- Bulk JSON Upload Box -->
                 <div class="mt-6 pt-4 border-t border-gold-500/30">
-                    <label class="block text-xs font-bold mb-1.5 text-gold-500 dark:text-gold-400">پوری سورۃ کا ڈیٹا ایک ساتھ اپلوڈ کریں (Bulk JSON Import):</label>
-                    <textarea id="adminBulkJsonInput" rows="6" class="w-full bg-slate-100 dark:bg-navy-950 border border-gold-500/40 rounded-2xl p-3 text-xs outline-none dir-ltr font-mono" placeholder='{
+                    <label class="block text-xs font-bold mb-1.5 text-gold-600 dark:text-gold-400">پوری سورۃ کا ڈیٹا ایک ساتھ اپلوڈ کریں (Bulk JSON Import):</label>
+                    <textarea id="adminBulkJsonInput" rows="6" class="w-full bg-slate-100 dark:bg-navy-900 text-navy-900 dark:text-slate-100 border border-gold-500/40 rounded-2xl p-3 text-xs outline-none dir-ltr font-mono" placeholder='{
   "1": { "translation": "شروع اللہ کے نام سے...", "tafseer": "تفسیر..." },
   "2": { "translation": "سب تعریفیں اللہ کے لیے...", "tafseer": "تفسیر..." }
 }'></textarea>
@@ -309,7 +309,7 @@
                 dataAr.data.ayahs.forEach((ayah, index) => {
                     const ayahNum = ayah.numberInSurah;
                     let urduText = dataUr.data && dataUr.data.ayahs[index] ? dataUr.data.ayahs[index].text : "ترجمہ دستیاب نہیں ہے۔";
-                    
+
                     if (customData[ayahNum] && customData[ayahNum].translation) {
                         urduText = customData[ayahNum].translation;
                     }
@@ -322,7 +322,7 @@
 
                     const topRow = document.createElement('div');
                     topRow.className = "flex justify-between items-center mb-5";
-                    
+
                     const badge = document.createElement('span');
                     badge.className = "px-4 py-1.5 rounded-2xl bg-gold-500/15 text-gold-600 dark:text-gold-400 font-bold text-xs border border-gold-500/45 urdu-text shadow-sm";
                     badge.innerText = `آیت نمبر ${ayahNum}`;
@@ -368,14 +368,16 @@
                     tafseerBtn.className = "px-4 py-2.5 text-xs font-extrabold rounded-2xl btn-premium-gold text-navy-950 transition flex items-center gap-2 urdu-text";
                     tafseerBtn.innerHTML = `<i class="fa-solid fa-book-open"></i> تفسیر ابن کثیر`;
                     tafseerBtn.onclick = () => {
-                        let customTafseer = customData[ayahNum] && customData[ayahNum].tafseer ? customData[ayahNum].tafseer : `اس آیت مبارکہ کی تفسیر فی الحال ایڈمن کنورٹر سے درج نہیں کی گئی۔`;
-                        
+                        let customTafseer = customData[ayahNum] && customData[ayahNum].tafseer
+                            ? customData[ayahNum].tafseer
+                            : `حافظ ابن کثیر رحمہ اللہ کے مطابق اس آیت مبارکہ کی تفصیل ایڈمن کنورٹر کے ذریعے اس آیت کے لیے ابھی درج نہیں کی گئی۔`;
+
                         document.getElementById('modalTitle').innerText = `تفسیر ابن کثیر - ${meta.name} (آیت ${ayahNum})`;
                         document.getElementById('modalAyahArabic').innerText = `${ayah.text} ۝${arabicNumStr}`;
                         document.getElementById('modalTafseerContent').innerHTML = `
                             <div class="mb-3"><strong>اردو ترجمہ:</strong> ${urduText}</div>
                             <hr class="my-3 border-gold-500/30">
-                            <div><strong>تفسیر ابن کثیر:</strong><br>${customTafseer}</div>
+                            <div><strong>تفسیر ابن کثیر خلاصہ:</strong><br>${customTafseer}</div>
                         `;
                         document.getElementById('tafseerModal').classList.remove('hidden');
                     };
@@ -426,7 +428,7 @@
 
         document.getElementById('surahSelect').addEventListener('change', (e) => loadSurah(e.target.value));
         document.getElementById('themeToggleBtn').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
-        
+
         document.getElementById('adminBtn').addEventListener('click', () => {
             document.getElementById('adminAuthModal').classList.remove('hidden');
         });
@@ -469,7 +471,7 @@
 
             showToast("آیت کا ڈیٹا کامیابی سے محفوظ ہو گیا!");
             document.getElementById('adminPanelModal').classList.add('hidden');
-            
+
             if (document.getElementById('surahSelect').value === sNum) {
                 loadSurah(sNum);
             }
@@ -488,7 +490,7 @@
             try {
                 const parsedData = JSON.parse(rawJson);
                 let storageKey = `surah_${sNum}_data`;
-                
+
                 let existingData = JSON.parse(localStorage.getItem(storageKey) || '{}');
                 let mergedData = { ...existingData, ...parsedData };
 
